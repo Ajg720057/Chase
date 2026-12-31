@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- recipe card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,30h40a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+    <!-- numbered lines -->
+    <path
+        android:fillColor="#C2410C"
+        android:pathData="M40,41m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0M40,54m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0M40,67m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path
+        android:strokeColor="#FDBA74"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,41h22M48,54h22M48,67h16" />
+</vector>

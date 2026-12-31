@@ -1,0 +1,58 @@
+name: Build Recipe Reader APK
+
+on:
+  push:
+    paths:
+      - "recipe-reader-app/**"
+      - ".github/workflows/recipe-reader.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recipe-reader-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: recipe-reader-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests
+        run: ./gradlew testReleaseUnitTest --stacktrace
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk RecipeReader.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RecipeReader-apk
+          path: recipe-reader-app/RecipeReader.apk
+
+      # A fixed release link you can open on your phone to download the latest build.
+      - name: Publish to "Recipe Reader (latest build)" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: recipe-reader-latest
+          name: Recipe Reader (latest build)
+          prerelease: true
+          target_commitish: ${{ github.sha }}
+          body: |
+            Latest Recipe Reader build from `${{ github.ref_name }}` (${{ github.sha }}).
+            On your Android phone, download **RecipeReader.apk** below and open it to install.
+          files: recipe-reader-app/RecipeReader.apk
